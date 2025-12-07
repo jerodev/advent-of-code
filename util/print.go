@@ -7,6 +7,8 @@ func PrintMatrix(matrix [][]byte) {
 		for j := range matrix[i] {
 			if matrix[i][j] == 0 {
 				matrix[i][j] = ' '
+			} else if matrix[i][j] < 10 {
+				matrix[i][j] += '0'
 			}
 
 			fmt.Print(string(matrix[i][j]))
