@@ -42,6 +42,10 @@ func IntPow[I constraints.Integer](n, m I) I {
 		return n
 	}
 
+	if m == 2 {
+		return n * n
+	}
+
 	result := n
 	var i I
 	for i = 2; i <= m; i++ {
