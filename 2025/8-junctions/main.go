@@ -46,7 +46,7 @@ func main() {
 		return int(a.dist - b.dist)
 	})
 
-	for i = 0; i < loopCount; i++ {
+	for i = range distances {
 		j1 = distances[i].j1.group
 		j2 = distances[i].j2.group
 		if j1 == j2 {
@@ -63,14 +63,22 @@ func main() {
 		// Update group totals
 		groups[j1][1] += groups[j2][1]
 		groups[j2][1] = 0
+
+		// Part 1
+		if i == loopCount-1 {
+			g2 := slices.Clone(groups)
+			slices.SortFunc(g2, func(a, b [2]int) int {
+				return b[1] - a[1]
+			})
+			fmt.Println(g2[0][1] * g2[1][1] * g2[2][1])
+		}
+
+		// Part 2
+		if groups[j1][1] == len(points) {
+			fmt.Println(distances[i].j1.point[0] * distances[i].j2.point[0])
+			break
+		}
 	}
-
-	slices.SortFunc(groups, func(a, b [2]int) int {
-		return b[1] - a[1]
-	})
-
-	fmt.Println(groups)
-	fmt.Println(groups[0][1] * groups[1][1] * groups[2][1])
 }
 
 type junction struct {
