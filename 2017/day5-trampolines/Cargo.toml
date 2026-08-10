@@ -1,0 +1,10 @@
+[package]
+name = "day5-trampolines"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "day5-trampolines"
+path = "main.rs"
