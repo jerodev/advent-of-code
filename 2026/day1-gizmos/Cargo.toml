@@ -1,0 +1,10 @@
+[package]
+name = "day1-gizmos"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "day1-gizmos"
+path = "main.rs"
