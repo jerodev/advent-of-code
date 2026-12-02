@@ -7,11 +7,11 @@ fn main() {
     let program = std::fs::read_to_string("input.txt").unwrap();
 
     // Part one: run the program
-    let part_one = run_program(&distances, program.as_str());
+    let part_one = run_program(&distances, &program);
     println!("{}", part_one);
 
     // Part two: sort program for longest distance
-    let part_two = run_program(&distances, program_sort_longest_distance(program.as_str()).as_str());
+    let part_two = run_program(&distances, &program_sort_longest_distance(&program));
     println!("{}", part_two);
 }
 
@@ -50,11 +50,7 @@ fn create_distances() -> HashMap<(char, char), usize> {
                 continue;
             }
 
-            let mut distance = j - i;
-            if d == c {
-                distance = PATTERN.len();
-            }
-
+            let distance = if j > i { j - i } else { PATTERN.len() };
             distances.insert((c, d), distance);
             if d != c {
                 distances.insert((d, c), PATTERN.len() - distance);
@@ -63,4 +59,16 @@ fn create_distances() -> HashMap<(char, char), usize> {
     }
 
     distances
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_run_program() {
+        let distances = create_distances();
+
+        assert_eq!(run_program(&distances, "obbvb"), 16);
+    }
 }
