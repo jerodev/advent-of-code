@@ -1,17 +1,14 @@
 use std::collections::HashMap;
 
-const PATTERN: &str = "roygbv";
-
 fn main() {
-    let distances = create_distances();
     let program = std::fs::read_to_string("input.txt").unwrap();
 
     // Part one: run the program
-    let part_one = run_program(&distances, &program);
+    let part_one = run_program(&distance_map(), &program);
     println!("{}", part_one);
 
     // Part two: sort program for longest distance
-    let part_two = run_program(&distances, &program_sort_longest_distance(&program));
+    let part_two = run_program(&distance_map(), &program_sort_longest_distance(&program));
     println!("{}", part_two);
 }
 
@@ -29,36 +26,23 @@ fn program_sort_longest_distance(program: &str) -> String {
     chars.into_iter().collect()
 }
 
-fn run_program(distances: &HashMap<(char, char), usize>, program: &str) -> usize {
+fn distance_map() -> HashMap<char, usize> {
+    HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)])
+}
+
+fn run_program(distances: &HashMap<char, usize>, program: &str) -> usize {
     let mut current_char = 'r';
 
     program.chars()
         .fold(0, |acc, c| {
-            let x = acc + distances[&(current_char, c)];
-            println!("{}->{} = {}", current_char, c, distances[&(current_char, c)]);
+            let n = distances.len();
+            let distance = (distances[&c] + n - distances[&current_char] - 1) % n + 1;
+
+            println!("{}->{} = {}", current_char, c, distance);
             current_char = c;
-            x
+
+            acc + distance
         })
-}
-
-fn create_distances() -> HashMap<(char, char), usize> {
-    let mut distances: HashMap<(char, char), usize> = HashMap::new();
-
-    for (i, c) in PATTERN.char_indices() {
-        for (j, d) in PATTERN.char_indices() {
-            if j < i {
-                continue;
-            }
-
-            let distance = if j > i { j - i } else { PATTERN.len() };
-            distances.insert((c, d), distance);
-            if d != c {
-                distances.insert((d, c), PATTERN.len() - distance);
-            }
-        }
-    }
-
-    distances
 }
 
 #[cfg(test)]
@@ -67,8 +51,6 @@ mod tests {
 
     #[test]
     fn test_run_program() {
-        let distances = create_distances();
-
-        assert_eq!(run_program(&distances, "obbvb"), 16);
+        assert_eq!(run_program(&distance_map(), "obbvb"), 16);
     }
 }
