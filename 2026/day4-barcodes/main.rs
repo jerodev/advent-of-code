@@ -1,5 +1,4 @@
 use std::collections::HashSet;
-use regex::Regex;
 
 fn main() {
     let file = std::fs::read_to_string("input.txt").unwrap();
@@ -10,6 +9,8 @@ fn main() {
         println!("{} -> {}", l, len);
         len
     }).sum::<usize>());
+
+    println!("{}", find_pattern_size(inputs.concat().as_str()));
 }
 
 fn find_pattern_size(line: &str) -> usize {
@@ -26,12 +27,10 @@ fn find_pattern_size(line: &str) -> usize {
         return 1;
     }
 
-    let regex = Regex::new(format!("^{}$", line.replace("?", ".")).as_str()).unwrap();
-
     let mut len = chars.len();
     loop {
         for pattern in make_patterns(line[..len].to_string(), &chars) {
-            if regex.is_match(print_pattern(&pattern, line.len()).as_str()) {
+            if matches_pattern(&line, &print_pattern(&pattern, line.len())) {
                 return pattern.len();
             }
         }
@@ -73,6 +72,16 @@ fn print_pattern(pattern: &str, length: usize) -> String {
     pattern.chars().cycle().take(length).collect()
 }
 
+fn matches_pattern(pattern: &str, input: &str) -> bool {
+    if pattern.len() != input.len() {
+        return false;
+    }
+
+    let input_chars: Vec<char> = input.chars().collect();
+
+    pattern.char_indices().all(|(i, c)| c == '?' || input_chars[i] == c)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -80,6 +89,11 @@ mod tests {
     #[test]
     fn test_part_one() {
         assert_eq!(find_pattern_size("go??y"), 5);
+    }
+
+    #[test]
+    fn test_matches_pattern() {
+        assert!(matches_pattern("go??y", "golfy"));
     }
 
     #[test]
