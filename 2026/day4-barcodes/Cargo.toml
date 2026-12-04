@@ -1,0 +1,11 @@
+[package]
+name = "day4-barcodes"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+regex = "1.13.2"
+
+[[bin]]
+name = "day4-barcodes"
+path = "main.rs"
