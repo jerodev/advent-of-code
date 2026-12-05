@@ -1,0 +1,11 @@
+[package]
+name = "day5-microwave"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "day5-microwave"
+path = "main.rs"
+
